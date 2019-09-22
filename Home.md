@@ -30,3 +30,13 @@
    2. If certain icons cannot show correctly, it might be due to fonts supported by Powerline is not selected
    iTerm2->Preferences->Profiles->Change Font-> XXX for Powerline
 
+4. Only show username and hide computer name
+
+   ```
+   prompt_context() {
+  if [[ "$USER" != "$DEFAULT_USER" || -n "$SSH_CLIENT" ]]; then
+    prompt_segment black default "%(!.%{%F{yellow}%}.)$USER"
+  fi
+}
+   ```
+
